@@ -1,0 +1,11 @@
+import {
+  "xlz-star/calc_engine" @engine,
+  "xlz-star/unit_convert" @convert,
+  "moonbitlang/core/math",
+  "xlz-star/moonbow/kit",
+  "xlz-star/moonbow/scene",
+  "xlz-star/moonbow/text",
+  "xlz-star/moonbow/ui",
+}
+
+supported_targets = "native"

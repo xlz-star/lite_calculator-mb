@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xlz-star/calc_engine"
+
+// Values
+pub fn eval(String, angle? : Angle) -> Double raise CalcError
+
+pub fn format_value(Double) -> String
+
+// Errors
+#derive(Eq)
+pub(all) suberror CalcError {
+  Invalid
+  ZeroDivisor
+  Domain
+  Range
+}
+pub fn CalcError::message(Self) -> String
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Angle {
+  Deg
+  Rad
+}
+pub fn Angle::label(Self) -> String
+
+pub struct Calculator {
+  mut expr : String
+  mut angle : Angle
+  mut error : CalcError?
+  mut preview : String?
+  // private fields
+}
+pub fn Calculator::history(Self) -> ArrayView[(String, String)]
+pub fn Calculator::last(Self) -> (String, String)?
+pub fn Calculator::new() -> Self
+pub fn Calculator::press(Self, Key) -> Unit
+
+#derive(Eq)
+pub(all) enum Key {
+  Digit(Char)
+  Dot
+  Add
+  Subtract
+  Multiply
+  Divide
+  Power
+  Modulo
+  Percent
+  Factorial
+  LeftParen
+  RightParen
+  Sin
+  Cos
+  Tan
+  Asin
+  Acos
+  Atan
+  Ln
+  Log
+  Log2
+  Exp
+  Abs
+  Sqrt
+  Cbrt
+  Square
+  Cube
+  Reciprocal
+  Pi
+  Euler
+  Answer
+  Negate
+  Backspace
+  Clear
+  ClearHistory
+  Equals
+  ToggleAngle
+}
+
+// Type aliases
+
+// Traits

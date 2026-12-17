@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xlz-star/unit_convert"
+
+import {
+  "xlz-star/calc_engine",
+}
+
+// Values
+pub let bases : ReadOnlyArray[Base]
+
+pub let categories : ReadOnlyArray[Category]
+
+pub fn dms(Double) -> String raise @calc_engine.CalcError
+
+pub let kinds : ReadOnlyArray[Kind]
+
+pub fn parse_angle(String) -> Double raise @calc_engine.CalcError
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Action {
+  SelectKind(Kind)
+  SelectBase(Base)
+  SelectCategory(Category)
+  SelectUnit(Side, String)
+  Swap
+  Input(Key)
+}
+
+#derive(Eq)
+pub(all) enum Base {
+  Bin
+  Oct
+  Dec
+  Hex
+}
+pub fn Base::accepts(Self, Char) -> Bool
+pub fn Base::label(Self) -> String
+pub fn Base::parse(Self, String) -> UInt64 raise @calc_engine.CalcError
+
+#derive(Eq)
+pub(all) enum Category {
+  Length
+  Area
+  Volume
+  Mass
+  Speed
+  Time
+  Temperature
+}
+pub fn Category::convert(Self, Double, from~ : String, to~ : String) -> Double raise @calc_engine.CalcError
+pub fn Category::label(Self) -> String
+pub fn Category::units(Self) -> ReadOnlyArray[Measure]
+
+pub(all) enum Conversion {
+  Empty
+  InvalidInput(@calc_engine.CalcError)
+  Rows(Array[(String, String)])
+}
+
+pub struct Converter {
+  mut kind : Kind
+  mut base : Base
+  mut category : Category
+  mut from_unit : String
+  mut to_unit : String
+  mut buffer : String
+  mut output : Conversion
+}
+pub fn Converter::apply(Self, Action) -> Bool
+pub fn Converter::enabled(Self, Key) -> Bool
+pub fn Converter::new() -> Self
+
+#derive(Eq)
+pub(all) enum Key {
+  Digit(Char)
+  Dot
+  Colon
+  Sign
+  Back
+  Clear
+}
+
+#derive(Eq)
+pub(all) enum Kind {
+  BaseInput
+  AngleInput
+  UnitInput
+}
+pub fn Kind::label(Self) -> String
+
+pub struct Measure {
+  label : String
+  factor : Double
+  // private fields
+}
+
+#derive(Eq)
+pub(all) enum Side {
+  Source
+  Target
+}
+
+// Type aliases
+
+// Traits
