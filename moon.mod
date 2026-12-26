@@ -11,5 +11,5 @@ preferred_target = "native"
 import {
   "xlz-star/calc_engine@0.1.0",
   "xlz-star/unit_convert@0.1.0",
-  "xlz-star/moonbow@0.6.0",
+  "xlz-star/moonbow@0.13.0",
 }

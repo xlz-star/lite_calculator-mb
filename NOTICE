@@ -10,23 +10,23 @@ in MoonBit. The UI uses Moonbow for native rendering, input and motion.
 It adapts the layout for compact and landscape windows. The application
 entry points are based on the Moonbow project template.
 
-The MIT components xlz-star/calc_engine, xlz-star/unit_convert and
-justjavac/dialog are covered by LICENSE and LICENSE-dialog.
+The MIT components xlz-star/calc_engine and xlz-star/unit_convert are covered
+by LICENSE, and bobzhang/codemirror-lang 0.1.1 (MIT) by LICENSE-codemirror-lang.
 
 MoonBit dependencies under Apache License 2.0 (see LICENSE-APACHE)
 
   moonbitlang/core 1.0.0-rc1+3c0520448
   Copyright 2025 International Digital Economy Academy
-  xlz-star/moonbow 0.6.0 (https://github.com/xlz-star/moonbow)
-  Milky2018/css 0.6.0, svg 0.6.0, xml 0.6.0, moon_skrifa 0.2.0,
-    moon_swash 0.1.16, moon_yazi 0.1.4, moon_zeno 0.1.6,
+  xlz-star/moonbow 0.13.0 (https://github.com/xlz-star/moonbow)
+  Milky2018/css 0.6.0, svg 0.6.0, xml 0.6.0, moon_accesskit 0.4.4,
+    moon_skrifa 0.2.0, moon_swash 0.2.0, moon_zeno 0.1.6,
     wgpu_mbt 0.16.2, windowing 0.1.2
   moonbit-community/clipboard 0.1.14
   Copyright 2025-2026 justjavac
   moonbit-community/unicode-data 0.8.1, unicode-segmentation 0.8.1
   moonbitlang/x 0.5.9
   moonbitstack/moonbase 0.5.1, mooncrypt 0.5.2, moonimage 0.2.1,
-    moonrgba 0.2.1, moonzip 0.4.1
+    moonmd 0.2.1, moonrgba 0.2.1, moonzip 0.4.1
 
 Moonbow includes Apache-2.0 ports or adaptations of chicle, window,
 moon_cosmic, moon_swash, gpui-kit motion (Longbridge) and gpui-ce springs.

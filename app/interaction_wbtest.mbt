@@ -229,6 +229,7 @@ test "physical shifted characters and Option-G use the printable key" {
         key: stroke.0,
         key_char: Some(stroke.1),
         modifiers: stroke.2,
+        code: None,
       },
       is_held: false,
     })
